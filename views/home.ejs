@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Home</title>
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+</head>
+
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <div class="container mt-5">
+
+        <div class="row">
+
+            <% users.forEach(user => { %>
+
+                <div class="col-md-4 mb-4">
+
+                    <div class="card shadow">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title">
+                                <%= user.name %>
+                            </h4>
+
+                            <p class="card-text">
+                                <strong>Email:</strong>
+                                <%= user.email %>
+                            </p>
+
+                            <p class="card-text">
+                                <strong>First Login:</strong>
+
+                                <% if(user.isFirstLogin){ %>
+
+                                    Yes
+
+                                <% } else { %>
+
+                                    No
+
+                                <% } %>
+                            </p>
+
+                            <p class="card-text text-muted">
+
+                                Created:
+                                <%= user.createdAt.toDateString() %>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
